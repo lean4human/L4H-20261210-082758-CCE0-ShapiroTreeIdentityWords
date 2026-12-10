@@ -24,6 +24,30 @@
           "value": "对长度为边数两倍且用到全部边的词，这一判据将恒等乘积的判定化为边的出现次数和各顶点处的出现顺序。对星图，只需看中心顶点的条件，便得到猜想 1(i) 的卡塔兰数计数公式。"
         }
       },
+      "review": {
+        "boundary_cases": "The one-vertex tree has zero edges, forcing the empty word. Its product equals identity, and every local condition is vacuous. Strict alternating inequalities preserve nested pairs, and the tree hypothesis excludes cyclic graphs.",
+        "correspondence": {
+          "conclusion": "The identity of the ordered list product is equivalent to the conjunction of count two for each edge and noncrossing double occurrence for the filtered subword at every vertex. Both implications and both conjuncts are explicit.",
+          "correspondence": "The decoded English and Chinese publication fields agree mathematically with each other, the frozen English README and Target.lean. Each clause is anchored by literal substrings of those frozen files, with the formal local definitions accounting for the crossing and incidence terminology in the source.",
+          "definitions": "Finite simple trees are represented on Fin n by SimpleGraph.IsTree, unordered edges by Sym2 and edgeFinset, words by List, endpoint swaps by Sym2.lift Equiv.swap, and local subwords by the incidence filter. Noncrossing means no two distinct letters alternate in their strict position order.",
+          "hypotheses": "The Lean target preserves all four antecedents: treehood, each word letter is a tree edge, exact length equal to twice edge cardinality, and every tree edge appears in the word. The displayed composition convention agrees with Equiv.Perm multiplication.",
+          "reviewer": "site-review-kJAG_ZTVwGb0CiWyixkGNYqH4pdCFvMV3JUgmFETvPI",
+          "scope": "The target is the complete tree statement of part (iii), for arbitrarily many vertices. Part (i) is a stated counting corollary and part (ii), general connected supports, and spectral reconstruction questions have separate source coordinates. Page 14 records finite checks and page 19 lists the conjecture as remaining work in this version.",
+          "source_statement": "Conjecture 1(iii) on page 14 of arXiv:2610.14373v1 states exactly that an onto edge word of a finite tree T of length 2|E(T)| has identity product iff each edge occurs twice and every vertex-incident subword is non-crossing double occurrence. Section 3.1 page 4 gives the endpoint-transposition and product definitions."
+        },
+        "dependencies": "Target.lean imports Mathlib and independently defines the endpoint swap and crossing predicate. The pinned TrureTuring theorem result proves the equivalent claim using the corresponding endpoint and crossing definitions, which Solution.lean unfolds explicitly. Server elaboration and proof CI remain the admission and verification steps.",
+        "domains": "Every finite simple tree can be relabelled onto Fin n, and graph relabelling preserves incidence, edge counts, ordered multiplicities and permutation identity. List positions are bounded by the length of the relevant subword.",
+        "evidence": {
+          "audit_sha256": "53c065acfe9f05abb10f4f22240041f0c0d0542a5f59b493c5e6467554ffed96",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4eda47a8a28581bd9d6bfdde9b5e9ce81cd46e3ce7b608269a847af121678c82"
+        },
+        "nonvacuity": "The two-vertex one-edge tree with its edge repeated twice satisfies all antecedents and both sides of the equivalence. More generally every finite tree has words of length twice its edge count using all edges, by listing each twice.",
+        "preparer": "site-publication-256edbfa865f2fd38c809d7f564890f6609aa5db",
+        "reviewer": "site-review-kJAG_ZTVwGb0CiWyixkGNYqH4pdCFvMV3JUgmFETvPI",
+        "source_sha256": "152fee64b6dbe028bc87e931f015b912bf1f1bc07fa8989bc9b4da2faf2e38a9",
+        "target_digest": "09fea50ea94d5c3df048d244a4edd82e63154beb1234cf1703545c1d408064ef"
+      },
       "source": {
         "authors": [
           "Boris Shapiro"
@@ -34,7 +58,7 @@
         "revision": "256edbfa865f2fd38c809d7f564890f6609aa5db",
         "sha256": "152fee64b6dbe028bc87e931f015b912bf1f1bc07fa8989bc9b4da2faf2e38a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "09fea50ea94d5c3df048d244a4edd82e63154beb1234cf1703545c1d408064ef"
     }
   }
