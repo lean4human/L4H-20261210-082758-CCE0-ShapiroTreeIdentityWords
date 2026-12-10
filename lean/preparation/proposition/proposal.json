@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ be any finite simple tree",
+      "id": "finite-tree",
+      "lean_fragment": "∀ (n : ℕ) (T : SimpleGraph (Fin n)) (w : List (Sym2 (Fin n))),\n    T.IsTree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$w=(e_1,\\ldots,e_{2|E(T)|})$ be a word in its edges that uses every edge of $T$",
+      "id": "word-support",
+      "lean_fragment": "    (∀ a : Sym2 (Fin n), a ∈ w → a ∈ T.edgeFinset) →\n    w.length = 2 * T.edgeFinset.card →\n    (∀ a : Sym2 (Fin n), a ∈ T.edgeFinset → a ∈ w) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$w=(e_1,\\ldots,e_{2|E(T)|})$",
+      "id": "length",
+      "lean_fragment": "w.length = 2 * T.edgeFinset.card →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an edge $e=\\{u,v\\}$, write $\\tau_e=(u\\,v)$ for the transposition of its endpoints.",
+      "id": "endpoint-swap",
+      "lean_fragment": "def ShapiroTreeWords.edgeSwap {n : ℕ} : Sym2 (Fin n) → Equiv.Perm (Fin n) :=\n  Sym2.lift ⟨Equiv.swap, Equiv.swap_comm⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Shapiro’s conjecture states that $\\tau_{e_1}\\cdots\\tau_{e_{2|E(T)|}}=1$ if and only if both of the following hold.",
+      "id": "identity-iff",
+      "lean_fragment": "((w.map ShapiroTreeWords.edgeSwap).prod = 1 ↔\n        (∀ a : Sym2 (Fin n), a ∈ T.edgeFinset → w.count a = 2) ∧\n          ∀ x : Fin n, ShapiroTreeWords.noncrossingDoubleOccurrence\n            (w.filter fun a => x ∈ a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each edge of $T$ occurs exactly twice in $w$.",
+      "id": "edge-multiplicity",
+      "lean_fragment": "(∀ a : Sym2 (Fin n), a ∈ T.edgeFinset → w.count a = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every vertex $x$ of $T$, the subword obtained by keeping the edges incident to $x$ in their original order is a noncrossing double occurrence word.",
+      "id": "local-subword",
+      "lean_fragment": "∀ x : Fin n, ShapiroTreeWords.noncrossingDoubleOccurrence\n            (w.filter fun a => x ∈ a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A double occurrence word uses each of its letters twice.",
+      "id": "local-double",
+      "lean_fragment": "(∀ a : Sym2 (Fin n), a ∈ w → w.count a = 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is noncrossing if it has no subsequence $a,b,a,b$ with distinct letters $a$ and $b$. In particular, nested pairs are allowed.",
+      "id": "alternating-crossing",
+      "lean_fragment": "def ShapiroTreeWords.crossing {n : ℕ} (e f : Fin n × Fin n) : Prop :=\n  (e.1 < f.1 ∧ f.1 < e.2 ∧ e.2 < f.2) ∨\n    (f.1 < e.1 ∧ e.1 < f.2 ∧ f.2 < e.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product is taken in the symmetric group on $V(T)$, with $(\\sigma\\rho)(v)=\\sigma(\\rho(v))$.",
+      "id": "permutation-convention",
+      "lean_fragment": "(w.map ShapiroTreeWords.edgeSwap).prod = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the one-vertex tree, the word is empty and its product is the identity.",
+      "id": "singleton",
+      "lean_fragment": "w.length = 2 * T.edgeFinset.card →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is noncrossing if it has no subsequence $a,b,a,b$ with distinct letters $a$ and $b$.",
+      "id": "crossing-positions",
+      "lean_fragment": "∀ i j k l : Fin w.length,\n      w[i] = w[j] → w[k] = w[l] → w[i] ≠ w[k] →\n        ¬ ShapiroTreeWords.crossing (i, j) (k, l)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-256edbfa865f2fd38c809d7f564890f6609aa5db",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full two-way tree criterion of Conjecture 1(iii), including exact multiplicity, all vertex-incident subwords, and the empty-word boundary. For stars the source explains the ensuing Catalan enumeration.",
+      "credit": "Boris Shapiro posed Conjecture 1(iii) in arXiv:2610.14373v1 (9 October 2026), page 14, and reported checks through five edges. TrureTuring later supplies the full equivalence in the fixed result declaration at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Shapiro studies regular spectral moments as counts of edge-transposition identity words. At length twice the edge count, a local criterion would characterize the minimal onto-support identity words of any finite tree.",
+      "statement": "Let $T$ be any finite simple tree, and let $w=(e_1,\\ldots,e_{2|E(T)|})$ be a word in its edges that uses every edge of $T$. For an edge $e=\\{u,v\\}$, write $\\tau_e=(u\\,v)$ for the transposition of its endpoints.\n\nShapiro’s conjecture states that $\\tau_{e_1}\\cdots\\tau_{e_{2|E(T)|}}=1$ if and only if both of the following hold.\n\n1. Each edge of $T$ occurs exactly twice in $w$.\n2. For every vertex $x$ of $T$, the subword obtained by keeping the edges incident to $x$ in their original order is a noncrossing double occurrence word.\n\nA double occurrence word uses each of its letters twice. It is noncrossing if it has no subsequence $a,b,a,b$ with distinct letters $a$ and $b$. In particular, nested pairs are allowed.",
+      "title": "Shapiro’s Conjecture 1(iii) on identity words in finite trees"
+    },
+    "zh": {
+      "contribution": "冻结命题完整形式化猜想 1(iii) 的双向判据，包括每条边的精确重数、每个顶点处的关联子词和单顶点树的空词边界。原文还指出星图的卡塔兰数公式是该判据的推论。",
+      "credit": "Boris Shapiro 在 2026 年 10 月 9 日的 arXiv:2610.14373v1 第 14 页提出猜想 1(iii)，并记载至多五条边的有限检验。TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 result 声明提供完整双向证明。",
+      "motivation": "论文通过正则谱矩计数边换位乘积为恒等置换的词。树的边每条都被用到且词长为边数两倍时，猜想用局部子词的性质刻画恒等乘积，为零亏格支撑计数提供结构。",
+      "statement": "设 $T$ 是任意有限简单树，$w=(e_1,\\ldots,e_{2|E(T)|})$ 是由 $T$ 的边组成的词，并且 $T$ 的每条边都在 $w$ 中出现。对边 $e=\\{u,v\\}$，记 $\\tau_e=(u\\,v)$ 为交换其两个端点的换位。\n\nShapiro 的猜想断言，$\\tau_{e_1}\\cdots\\tau_{e_{2|E(T)|}}=1$ 当且仅当以下两个条件同时成立。\n\n1. $T$ 的每条边在 $w$ 中恰好出现两次。\n2. 对 $T$ 的每个顶点 $x$，按原顺序保留与 $x$ 关联的边，所得子词是非交叉的双出现词。\n\n双出现词中的每个字母都恰好出现两次。如果词中没有由不同字母 $a$、$b$ 构成的子序列 $a,b,a,b$，就称该词为非交叉的。两对字母可以嵌套。",
+      "title": "Shapiro 关于有限树上恒等换位词的猜想 1(iii)"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082758-CCE0-ShapiroTreeIdentityWords",
+  "review_scope": {
+    "boundary_cases": "The one-vertex tree has zero edges, forcing the empty word. Its product equals identity, and every local condition is vacuous. Strict alternating inequalities preserve nested pairs, and the tree hypothesis excludes cyclic graphs.",
+    "correspondence": {
+      "conclusion": "The identity of the ordered list product is equivalent to the conjunction of count two for each edge and noncrossing double occurrence for the filtered subword at every vertex. Both implications and both conjuncts are explicit.",
+      "correspondence": "The decoded English and Chinese publication fields agree mathematically with each other, the frozen English README and Target.lean. Each clause is anchored by literal substrings of those frozen files, with the formal local definitions accounting for the crossing and incidence terminology in the source.",
+      "definitions": "Finite simple trees are represented on Fin n by SimpleGraph.IsTree, unordered edges by Sym2 and edgeFinset, words by List, endpoint swaps by Sym2.lift Equiv.swap, and local subwords by the incidence filter. Noncrossing means no two distinct letters alternate in their strict position order.",
+      "hypotheses": "The Lean target preserves all four antecedents: treehood, each word letter is a tree edge, exact length equal to twice edge cardinality, and every tree edge appears in the word. The displayed composition convention agrees with Equiv.Perm multiplication.",
+      "reviewer": "site-review-kJAG_ZTVwGb0CiWyixkGNYqH4pdCFvMV3JUgmFETvPI",
+      "scope": "The target is the complete tree statement of part (iii), for arbitrarily many vertices. Part (i) is a stated counting corollary and part (ii), general connected supports, and spectral reconstruction questions have separate source coordinates. Page 14 records finite checks and page 19 lists the conjecture as remaining work in this version.",
+      "source_statement": "Conjecture 1(iii) on page 14 of arXiv:2610.14373v1 states exactly that an onto edge word of a finite tree T of length 2|E(T)| has identity product iff each edge occurs twice and every vertex-incident subword is non-crossing double occurrence. Section 3.1 page 4 gives the endpoint-transposition and product definitions."
+    },
+    "dependencies": "Target.lean imports Mathlib and independently defines the endpoint swap and crossing predicate. The pinned TrureTuring theorem result proves the equivalent claim using the corresponding endpoint and crossing definitions, which Solution.lean unfolds explicitly. Server elaboration and proof CI remain the admission and verification steps.",
+    "domains": "Every finite simple tree can be relabelled onto Fin n, and graph relabelling preserves incidence, edge counts, ordered multiplicities and permutation identity. List positions are bounded by the length of the relevant subword.",
+    "nonvacuity": "The two-vertex one-edge tree with its edge repeated twice satisfies all antecedents and both sides of the equivalence. More generally every finite tree has words of length twice its edge count using all edges, by listing each twice.",
+    "preparer": "site-publication-256edbfa865f2fd38c809d7f564890f6609aa5db",
+    "reviewer": "site-review-kJAG_ZTVwGb0CiWyixkGNYqH4pdCFvMV3JUgmFETvPI",
+    "source_sha256": "152fee64b6dbe028bc87e931f015b912bf1f1bc07fa8989bc9b4da2faf2e38a9",
+    "target_digest": "09fea50ea94d5c3df048d244a4edd82e63154beb1234cf1703545c1d408064ef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Boris Shapiro"
+    ],
+    "locator": "arXiv:2610.14373v1, §4.1, p. 14, Conjecture 1(iii).",
+    "path": "README.md",
+    "prior_credit": "Boris Shapiro posed Conjecture 1(iii) and reported finite checks through five edges. The cited TrureTuring declaration proves the full equivalence for all finite trees.",
+    "revision": "256edbfa865f2fd38c809d7f564890f6609aa5db",
+    "sha256": "152fee64b6dbe028bc87e931f015b912bf1f1bc07fa8989bc9b4da2faf2e38a9"
+  },
+  "source_digest": "152fee64b6dbe028bc87e931f015b912bf1f1bc07fa8989bc9b4da2faf2e38a9",
+  "sources": {
+    "README.md": {
+      "sha256": "152fee64b6dbe028bc87e931f015b912bf1f1bc07fa8989bc9b4da2faf2e38a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ShapiroTreeWords.edgeSwap {n : ℕ} : Sym2 (Fin n) → Equiv.Perm (Fin n) :=\n  Sym2.lift ⟨Equiv.swap, Equiv.swap_comm⟩\n\ndef ShapiroTreeWords.crossing {n : ℕ} (e f : Fin n × Fin n) : Prop :=\n  (e.1 < f.1 ∧ f.1 < e.2 ∧ e.2 < f.2) ∨\n    (f.1 < e.1 ∧ e.1 < f.2 ∧ f.2 < e.2)\n\nopen scoped Classical\n\ndef ShapiroTreeWords.noncrossingDoubleOccurrence {n : ℕ}\n    (w : List (Sym2 (Fin n))) : Prop :=\n  (∀ a : Sym2 (Fin n), a ∈ w → w.count a = 2) ∧\n    ∀ i j k l : Fin w.length,\n      w[i] = w[j] → w[k] = w[l] → w[i] ≠ w[k] →\n        ¬ ShapiroTreeWords.crossing (i, j) (k, l)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (T : SimpleGraph (Fin n)) (w : List (Sym2 (Fin n))),\n    T.IsTree →\n    (∀ a : Sym2 (Fin n), a ∈ w → a ∈ T.edgeFinset) →\n    w.length = 2 * T.edgeFinset.card →\n    (∀ a : Sym2 (Fin n), a ∈ T.edgeFinset → a ∈ w) →\n      ((w.map ShapiroTreeWords.edgeSwap).prod = 1 ↔\n        (∀ a : Sym2 (Fin n), a ∈ T.edgeFinset → w.count a = 2) ∧\n          ∀ x : Fin n, ShapiroTreeWords.noncrossingDoubleOccurrence\n            (w.filter fun a => x ∈ a))\n",
+    "state": "preparing",
+    "target_digest": "09fea50ea94d5c3df048d244a4edd82e63154beb1234cf1703545c1d408064ef"
+  },
+  "target_id": "proposition"
+}
