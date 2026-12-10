@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082758-CCE0-ShapiroTreeIdentityWords",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T$ be any finite simple tree, and let $w=(e_1,\\ldots,e_{2|E(T)|})$ be a word in its edges that uses every edge of $T$. For an edge $e=\\{u,v\\}$, write $\\tau_e=(u\\,v)$ for the transposition of its endpoints.\n\nShapiro’s conjecture states that $\\tau_{e_1}\\cdots\\tau_{e_{2|E(T)|}}=1$ if and only if both of the following hold.\n\n1. Each edge of $T$ occurs exactly twice in $w$.\n2. For every vertex $x$ of $T$, the subword obtained by keeping the edges incident to $x$ in their original order is a noncrossing double occurrence word.\n\nA double occurrence word uses each of its letters twice. It is noncrossing if it has no subsequence $a,b,a,b$ with distinct letters $a$ and $b$. In particular, nested pairs are allowed.",
+          "title": "Shapiro’s Conjecture 1(iii) on identity words in finite trees",
+          "value": "The criterion reduces the test for an identity word of length twice the edge count to multiplicities and the order of occurrences at each vertex. For a star, the single condition at its centre gives the Catalan enumeration of Conjecture 1(i)."
+        },
+        "zh": {
+          "statement": "设 $T$ 是任意有限简单树，$w=(e_1,\\ldots,e_{2|E(T)|})$ 是由 $T$ 的边组成的词，并且 $T$ 的每条边都在 $w$ 中出现。对边 $e=\\{u,v\\}$，记 $\\tau_e=(u\\,v)$ 为交换其两个端点的换位。\n\nShapiro 的猜想断言，$\\tau_{e_1}\\cdots\\tau_{e_{2|E(T)|}}=1$ 当且仅当以下两个条件同时成立。\n\n1. $T$ 的每条边在 $w$ 中恰好出现两次。\n2. 对 $T$ 的每个顶点 $x$，按原顺序保留与 $x$ 关联的边，所得子词是非交叉的双出现词。\n\n双出现词中的每个字母都恰好出现两次。如果词中没有由不同字母 $a$、$b$ 构成的子序列 $a,b,a,b$，就称该词为非交叉的。两对字母可以嵌套。",
+          "title": "Shapiro 关于有限树上恒等换位词的猜想 1(iii)",
+          "value": "对长度为边数两倍且用到全部边的词，这一判据将恒等乘积的判定化为边的出现次数和各顶点处的出现顺序。对星图，只需看中心顶点的条件，便得到猜想 1(i) 的卡塔兰数计数公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Boris Shapiro"
+        ],
+        "locator": "arXiv:2610.14373v1, §4.1, p. 14, Conjecture 1(iii).",
+        "path": "README.md",
+        "prior_credit": "Boris Shapiro posed Conjecture 1(iii) and reported finite checks through five edges. The cited TrureTuring declaration proves the full equivalence for all finite trees.",
+        "revision": "256edbfa865f2fd38c809d7f564890f6609aa5db",
+        "sha256": "152fee64b6dbe028bc87e931f015b912bf1f1bc07fa8989bc9b4da2faf2e38a9"
+      },
+      "state": "preparing",
+      "target_digest": "09fea50ea94d5c3df048d244a4edd82e63154beb1234cf1703545c1d408064ef"
+    }
+  }
 }
